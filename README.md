@@ -195,7 +195,7 @@ Since zero was outside this interval, the estimated improvement was positive on 
 
 The bootstrap resampled individual molecules rather than molecular scaffolds, so the interval does not fully account for scaffold-level clustering.
 
-At a classification threshold of 0.5, the model's confusion matrix also showed that some BBB-negative molecules were incorrectly classified as BBB-positive.
+At a threshold of 0.5, the model labelled 349 of 652 BBB-negative molecules (53.5%) as BBB-positive. It missed 115 of 909 BBB-positive molecules (12.7%). So the model is much weaker at spotting molecules that do not cross the barrier, and a reasonable ROC-AUC hides this.
 
 This highlights that a reasonable ROC-AUC does not mean every individual prediction is correct.
 
@@ -219,8 +219,9 @@ There are several limitations to this project.
 - **Binary classification:** The model predicts BBB-positive or BBB-negative labels. It does not describe the actual degree of brain penetration.
 - **Scaffold evaluation:** Scaffold splitting provides a more challenging evaluation, but it is not a substitute for testing on a completely independent external dataset.
 - **Known-compound check:** Most selected compounds were already present in the original dataset, so these predictions cannot be considered independent validation.
+- **Weak on BBB-negative molecules:** About half of the BBB-negative molecules in the scaffold test set were predicted as BBB-positive, so the model should not be used to rule molecules in.
 
-This project is an educational replication and exploratory feature-ablation study, not a novel prediction method or an experimentally validated drug-screening system.
+This project is an exploratory study using a public dataset. It is not a novel prediction method or an experimentally validated drug-screening system.
 
 ## 7. Technologies Used
 
